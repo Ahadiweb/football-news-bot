@@ -1,0 +1,146 @@
+import html
+import json
+import os
+import re
+
+import feedparser
+import requests
+from google import genai
+
+MODEL = "gemini-3.5-flash-lite"
+
+RSS_FEEDS = {
+    "BBC Sport": "https://feeds.bbci.co.uk/sport/football/rss.xml",
+    "Sky Sports": "https://www.skysports.com/rss/11095",
+    "The Guardian": "https://www.theguardian.com/football/rss",
+}
+
+HISTORY_FILE = "history.txt"
+SIGNATURE = "AHADI Agent | የእግር ኳስ ወኪል"
+HEADERS = {"User-Agent": "Mozilla/5.0"}
+
+
+def read_history():
+    if not os.path.exists(HISTORY_FILE):
+        return []
+    with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+        return [line for line in f.read().splitlines() if line.strip()]
+
+
+def save_history(line):
+    lines = read_history() + [line]
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines[-60:]) + "\n")
+
+
+def get_articles(history):
+    posted = "\n".join(history)
+    articles = []
+    for source, url in RSS_FEEDS.items():
+        try:
+            response = requests.get(url, headers=HEADERS, timeout=20)
+            response.raise_for_status()
+        except requests.RequestException as error:
+            print(f"{source} failed: {error}")
+            continue
+        for entry in feedparser.parse(response.content).entries[:8]:
+            if entry.link not in posted:
+                articles.append({"source": source, "entry": entry})
+    return articles
+
+
+def get_image(entry):
+    try:
+        page = requests.get(entry.link, headers=HEADERS, timeout=20).text
+        for tag in re.findall(r"<meta[^>]+>", page):
+            if 'property="og:image"' in tag:
+                match = re.search(r'content="([^"]+)"', tag)
+                if match:
+                    return html.unescape(match.group(1))
+    except requests.RequestException:
+        pass
+    media = entry.get("media_content") or entry.get("media_thumbnail")
+    return media[-1].get("url") if media else None
+
+
+def write_post(articles, history):
+    news = "\n".join(
+        f"{i}. {a['entry'].title} - {a['entry'].get('summary', '')[:300]}"
+        for i, a in enumerate(articles)
+    )
+    recent = "\n".join(history)
+    prompt = f"""
+You are an Ethiopian football news editor for a Telegram channel.
+
+News list:
+{news}
+
+Already posted (do not repeat these stories):
+{recent}
+
+Pick the single biggest story that has not been posted.
+Write it in natural, correct Amharic. Use only facts from the list, never invent anything.
+Write player and club names in Amharic letters.
+
+Return JSON with these keys:
+"index": number of the chosen story
+"headline": short Amharic headline with 1-2 emojis
+"body": 2-3 short Amharic sentences, each starting with a fitting emoji, separated by new lines, under 500 characters
+"hashtags": 2-3 hashtags
+"""
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    response = client.models.generate_content(
+        model=MODEL,
+        contents=prompt,
+        config={"response_mime_type": "application/json"},
+    )
+    return json.loads(response.text)
+
+
+def send_telegram(method, payload):
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    payload["chat_id"] = os.environ["TELEGRAM_CHANNEL_ID"]
+    payload["parse_mode"] = "HTML"
+    return requests.post(
+        f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=30
+    )
+
+
+def main():
+    history = read_history()
+    articles = get_articles(history)
+    if not articles:
+        print("No new stories.")
+        return
+
+    post = write_post(articles, history)
+    article = articles[int(post["index"])]
+    entry = article["entry"]
+
+    hashtags = post["hashtags"]
+    if isinstance(hashtags, list):
+        hashtags = " ".join(hashtags)
+
+    text = (
+        f"<b>{html.escape(post['headline'])}</b>\n\n"
+        f"{html.escape(post['body'])}\n\n"
+        f"🔗 <a href=\"{html.escape(entry.link)}\">ሙሉውን ያንብቡ - {article['source']}</a>\n\n"
+        f"{html.escape(hashtags)}\n\n"
+        f"✍️ {SIGNATURE}"
+    )
+
+    image = get_image(entry)
+    result = None
+    if image:
+        result = send_telegram("sendPhoto", {"photo": image, "caption": text})
+    if result is None or not result.ok:
+        result = send_telegram("sendMessage", {"text": text})
+    if not result.ok:
+        raise RuntimeError(f"Telegram error: {result.text}")
+
+    save_history(f"{entry.link} | {entry.title}")
+    print("Posted successfully.")
+
+
+if __name__ == "__main__":
+    main()
