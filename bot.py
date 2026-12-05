@@ -1,7 +1,6 @@
 import html
 import json
 import os
-import re
 
 import feedparser
 import requests
@@ -49,20 +48,6 @@ def get_articles(history):
     return articles
 
 
-def get_image(entry):
-    try:
-        page = requests.get(entry.link, headers=HEADERS, timeout=20).text
-        for tag in re.findall(r"<meta[^>]+>", page):
-            if 'property="og:image"' in tag:
-                match = re.search(r'content="([^"]+)"', tag)
-                if match:
-                    return html.unescape(match.group(1))
-    except requests.RequestException:
-        pass
-    media = entry.get("media_content") or entry.get("media_thumbnail")
-    return media[-1].get("url") if media else None
-
-
 def write_post(articles, history):
     news = "\n".join(
         f"{i}. {a['entry'].title} - {a['entry'].get('summary', '')[:300]}"
@@ -81,6 +66,8 @@ Already posted (do not repeat these stories):
 Pick the single biggest story that has not been posted.
 Write it in natural, correct Amharic. Use only facts from the list, never invent anything.
 Write player and club names in Amharic letters.
+Write the summary in your own words, do not translate the source sentence by sentence.
+Check every word's spelling and meaning before answering.
 
 Return JSON with these keys:
 "index": number of the chosen story
@@ -129,12 +116,14 @@ def main():
         f"✍️ {SIGNATURE}"
     )
 
-    image = get_image(entry)
-    result = None
-    if image:
-        result = send_telegram("sendPhoto", {"photo": image, "caption": text})
-    if result is None or not result.ok:
-        result = send_telegram("sendMessage", {"text": text})
+    result = send_telegram("sendMessage", {
+        "text": text,
+        "link_preview_options": {
+            "url": entry.link,
+            "prefer_large_media": True,
+            "show_above_text": True,
+        },
+    })
     if not result.ok:
         raise RuntimeError(f"Telegram error: {result.text}")
 
