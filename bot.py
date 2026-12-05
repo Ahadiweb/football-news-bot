@@ -7,6 +7,8 @@ import requests
 from google import genai
 
 MODEL = "gemini-3.5-flash-lite"
+EDITOR_MODEL = "gemini-3.8-flash"
+EMOJIS = ["📰", "🔥", "📌"]
 
 RSS_FEEDS = {
     "BBC Sport": "https://feeds.bbci.co.uk/sport/football/rss.xml",
@@ -75,17 +77,54 @@ For dissent towards a referee, write "ዳኛን በመቃወም". Never write "�
 
 Return JSON with these keys:
 "index": number of the chosen story
-"headline": short Amharic headline with 1-2 emojis
-"body": 2-3 short Amharic sentences, each starting with a fitting emoji, separated by new lines, under 500 characters
+"headline": short Amharic headline without emojis
+"sentences": list of 2-3 short Amharic sentences without emojis, under 500 characters in total
 "hashtags": 2-3 hashtags
 """
+    return ask_gemini(MODEL, prompt)
+
+
+def ask_gemini(model, prompt):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     response = client.models.generate_content(
-        model=MODEL,
+        model=model,
         contents=prompt,
         config={"response_mime_type": "application/json"},
     )
     return json.loads(response.text)
+
+
+def proofread(post, entry):
+    draft = json.dumps(
+        {"headline": post["headline"], "sentences": post["sentences"]},
+        ensure_ascii=False,
+    )
+    prompt = f"""
+You are a strict Amharic proofreader.
+
+Original news:
+{entry.title} - {entry.get('summary', '')[:300]}
+
+Amharic draft:
+{draft}
+
+Fix spelling, grammar, wrong words, verb agreement and unnatural phrasing.
+A contract is "ውል". Use simple everyday Amharic.
+Remove repeated information. Keep only facts found in the original news.
+Do not add emojis or any stray characters.
+
+Return JSON with the same keys: "headline" and "sentences".
+"""
+    for model in (EDITOR_MODEL, MODEL):
+        try:
+            checked = ask_gemini(model, prompt)
+            if checked["headline"] and checked["sentences"]:
+                print(f"Proofread by {model}")
+                post.update(checked)
+                return post
+        except Exception as error:
+            print(f"Proofreading with {model} failed: {error}")
+    return post
 
 
 def send_telegram(method, payload):
@@ -111,14 +150,18 @@ def main():
         return
     article = articles[index]
     entry = article["entry"]
+    post = proofread(post, entry)
+    body = "\n".join(
+        f"{emoji} {sentence}" for emoji, sentence in zip(EMOJIS, post["sentences"])
+    )
 
     hashtags = post["hashtags"]
     if isinstance(hashtags, list):
         hashtags = " ".join(hashtags)
 
     text = (
-        f"<b>{html.escape(post['headline'])}</b>\n\n"
-        f"{html.escape(post['body'])}\n\n"
+        f"<b>⚽ {html.escape(post['headline'])}</b>\n\n"
+        f"{html.escape(body)}\n\n"
         f"🔗 <a href=\"{html.escape(entry.link)}\">ሙሉውን ያንብቡ - {article['source']}</a>\n\n"
         f"{html.escape(hashtags)}\n\n"
         f"✍️ {SIGNATURE}"
