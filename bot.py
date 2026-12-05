@@ -64,10 +64,14 @@ Already posted (do not repeat these stories):
 {recent}
 
 Pick the single biggest story that has not been posted.
+A story is already posted if it covers the same event, quote or announcement,
+even when it comes from a different source or has a different title.
+If every story is already posted, return {{"index": -1}}.
 Write it in natural, correct Amharic. Use only facts from the list, never invent anything.
 Write player and club names in Amharic letters.
 Write the summary in your own words, do not translate the source sentence by sentence.
 Check every word's spelling and meaning before answering.
+For dissent towards a referee, write "ዳኛን በመቃወም". Never write "በዕቃ ተቃውሞ".
 
 Return JSON with these keys:
 "index": number of the chosen story
@@ -101,7 +105,11 @@ def main():
         return
 
     post = write_post(articles, history)
-    article = articles[int(post["index"])]
+    index = int(post["index"])
+    if not 0 <= index < len(articles):
+        print("No new stories.")
+        return
+    article = articles[index]
     entry = article["entry"]
 
     hashtags = post["hashtags"]
@@ -127,7 +135,8 @@ def main():
     if not result.ok:
         raise RuntimeError(f"Telegram error: {result.text}")
 
-    save_history(f"{entry.link} | {entry.title}")
+    summary = " ".join(entry.get("summary", "")[:200].split())
+    save_history(f"{entry.link} | {entry.title} | {summary}")
     print("Posted successfully.")
 
 
