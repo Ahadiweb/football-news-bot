@@ -11,15 +11,20 @@ MODEL = "gemini-3.5-flash-lite"
 EDITOR_MODEL = "gemini-3.8-flash"
 EMOJIS = ["📰", "🔥", "📌"]
 
-RSS_FEEDS = {
-    "BBC Sport": "https://feeds.bbci.co.uk/sport/football/rss.xml",
-    "Sky Sports": "https://www.skysports.com/rss/11095",
-    "The Guardian": "https://www.theguardian.com/football/rss",
-}
+RSS_FEEDS = [
+    {"name": "BBC Sport",
+     "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"},
+    {"name": "Sky Sports",
+     "url": "https://www.skysports.com/rss/11095"},
+    {"name": "The Guardian",
+     "url": "https://www.theguardian.com/football/rss"},
+]
 
 HISTORY_FILE = "history.txt"
-LAST_POST_FILE = "last_post.txt"
-MIN_GAP = timedelta(hours=3, minutes=30)
+STATE_FILE = "state.json"
+LEGACY_FILE = "last_post.txt"
+MIN_POST_GAP = timedelta(hours=3, minutes=30)
+MIN_POLL_GAP = timedelta(hours=7)
 SIGNATURE = "AHADI Agent | የእግር ኳስ ወኪል"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
@@ -37,38 +42,52 @@ def save_history(line):
         f.write("\n".join(lines[-60:]) + "\n")
 
 
-def posted_recently():
-    if not os.path.exists(LAST_POST_FILE):
-        return False
-    with open(LAST_POST_FILE, "r", encoding="utf-8") as f:
-        last = datetime.fromisoformat(f.read().strip())
-    return datetime.now(timezone.utc) - last < MIN_GAP
+def read_state():
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    state = {"posts": 0}
+    if os.path.exists(LEGACY_FILE):
+        with open(LEGACY_FILE, "r", encoding="utf-8") as f:
+            state["last_post"] = f.read().strip()
+    return state
 
 
-def save_post_time():
-    with open(LAST_POST_FILE, "w", encoding="utf-8") as f:
-        f.write(datetime.now(timezone.utc).isoformat())
+def save_state(state):
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f)
+
+
+def hours_since(state, key):
+    value = state.get(key)
+    if not value:
+        return None
+    return datetime.now(timezone.utc) - datetime.fromisoformat(value)
 
 
 def get_articles(history):
     posted = "\n".join(history)
     articles = []
-    for source, url in RSS_FEEDS.items():
+    for feed in RSS_FEEDS:
         try:
-            response = requests.get(url, headers=HEADERS, timeout=20)
+            response = requests.get(feed["url"], headers=HEADERS, timeout=20)
             response.raise_for_status()
         except requests.RequestException as error:
-            print(f"{source} failed: {error}")
+            print(f"{feed['name']} failed: {error}")
             continue
-        for entry in feedparser.parse(response.content).entries[:8]:
-            if entry.link not in posted:
-                articles.append({"source": source, "entry": entry})
+        found = 0
+        for entry in feedparser.parse(response.content).entries[:10]:
+            if entry.link in posted:
+                continue
+            articles.append({"source": feed["name"], "entry": entry})
+            found += 1
+        print(f"{feed['name']}: {found} new stories")
     return articles
 
 
 def write_post(articles, history):
     news = "\n".join(
-        f"{i}. {a['entry'].title} - {a['entry'].get('summary', '')[:300]}"
+        f"{i}. [{a['source']}] {a['entry'].title} - {a['entry'].get('summary', '')[:300]}"
         for i, a in enumerate(articles)
     )
     recent = "\n".join(history)
@@ -91,11 +110,18 @@ Write the summary in your own words, do not translate the source sentence by sen
 Check every word's spelling and meaning before answering.
 For dissent towards a referee, write "ዳኛን በመቃወም". Never write "በዕቃ ተቃውሞ".
 
+Also create a Telegram poll for fans, only if the story is an upcoming match,
+a match result, a transfer or a manager debate. Otherwise use null.
+For an upcoming match, make it a prediction with 3 options: home win, draw, away win, using the team names.
+For other stories, ask one short opinion question with 2-4 short options.
+Do not invent facts in the poll. Question under 250 characters, each option under 80 characters, no emojis.
+
 Return JSON with these keys:
 "index": number of the chosen story
 "headline": short Amharic headline without emojis
 "sentences": list of 2-3 short Amharic sentences without emojis, under 500 characters in total
 "hashtags": 2-3 hashtags
+"poll": null or {{"question": "...", "options": ["...", "..."]}}
 """
     return ask_gemini(MODEL, prompt)
 
@@ -112,7 +138,11 @@ def ask_gemini(model, prompt):
 
 def proofread(post, entry):
     draft = json.dumps(
-        {"headline": post["headline"], "sentences": post["sentences"]},
+        {
+            "headline": post["headline"],
+            "sentences": post["sentences"],
+            "poll": post.get("poll"),
+        },
         ensure_ascii=False,
     )
     prompt = f"""
@@ -128,8 +158,9 @@ Fix spelling, grammar, wrong words, verb agreement and unnatural phrasing.
 A contract is "ውል". Use simple everyday Amharic.
 Remove repeated information. Keep only facts found in the original news.
 Do not add emojis or any stray characters.
+Keep the poll if there is one, and proofread its question and options too.
 
-Return JSON with the same keys: "headline" and "sentences".
+Return JSON with the same keys: "headline", "sentences" and "poll".
 """
     for model in (EDITOR_MODEL, MODEL):
         try:
@@ -143,22 +174,41 @@ Return JSON with the same keys: "headline" and "sentences".
     return post
 
 
+def clean_poll(poll):
+    if not isinstance(poll, dict):
+        return None
+    question = str(poll.get("question", "")).strip()[:300]
+    options = poll.get("options")
+    if not question or not isinstance(options, list):
+        return None
+    options = [str(o).strip()[:100] for o in options if str(o).strip()][:10]
+    if len(options) < 2:
+        return None
+    return {"question": question, "options": options}
+
+
 def send_telegram(method, payload):
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     payload["chat_id"] = os.environ["TELEGRAM_CHANNEL_ID"]
-    payload["parse_mode"] = "HTML"
+    if method == "sendMessage":
+        payload["parse_mode"] = "HTML"
     return requests.post(
         f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=30
     )
 
 
 def main():
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and posted_recently():
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    state = read_state()
+
+    since_post = hours_since(state, "last_post")
+    if scheduled and since_post is not None and since_post < MIN_POST_GAP:
         print("Posted recently, skipping.")
         return
 
     history = read_history()
     articles = get_articles(history)
+
     if not articles:
         print("No new stories.")
         return
@@ -198,9 +248,27 @@ def main():
     if not result.ok:
         raise RuntimeError(f"Telegram error: {result.text}")
 
+    now = datetime.now(timezone.utc).isoformat()
     summary = " ".join(entry.get("summary", "")[:200].split())
-    save_post_time()
+    state["last_post"] = now
+    state["posts"] = state.get("posts", 0) + 1
     save_history(f"{entry.link} | {entry.title} | {summary}")
+
+    poll = clean_poll(post.get("poll"))
+    since_poll = hours_since(state, "last_poll")
+    if poll and (not scheduled or since_poll is None or since_poll >= MIN_POLL_GAP):
+        poll_result = send_telegram("sendPoll", {
+            "question": poll["question"],
+            "options": poll["options"],
+            "is_anonymous": True,
+        })
+        if poll_result.ok:
+            state["last_poll"] = now
+            print("Poll sent.")
+        else:
+            print(f"Poll failed: {poll_result.text}")
+
+    save_state(state)
     print("Posted successfully.")
 
 
