@@ -1,6 +1,7 @@
 import html
 import json
 import os
+from datetime import datetime, timedelta, timezone
 
 import feedparser
 import requests
@@ -17,6 +18,8 @@ RSS_FEEDS = {
 }
 
 HISTORY_FILE = "history.txt"
+LAST_POST_FILE = "last_post.txt"
+MIN_GAP = timedelta(hours=3, minutes=30)
 SIGNATURE = "AHADI Agent | የእግር ኳስ ወኪል"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
@@ -32,6 +35,19 @@ def save_history(line):
     lines = read_history() + [line]
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines[-60:]) + "\n")
+
+
+def posted_recently():
+    if not os.path.exists(LAST_POST_FILE):
+        return False
+    with open(LAST_POST_FILE, "r", encoding="utf-8") as f:
+        last = datetime.fromisoformat(f.read().strip())
+    return datetime.now(timezone.utc) - last < MIN_GAP
+
+
+def save_post_time():
+    with open(LAST_POST_FILE, "w", encoding="utf-8") as f:
+        f.write(datetime.now(timezone.utc).isoformat())
 
 
 def get_articles(history):
@@ -137,6 +153,10 @@ def send_telegram(method, payload):
 
 
 def main():
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and posted_recently():
+        print("Posted recently, skipping.")
+        return
+
     history = read_history()
     articles = get_articles(history)
     if not articles:
@@ -179,6 +199,7 @@ def main():
         raise RuntimeError(f"Telegram error: {result.text}")
 
     summary = " ".join(entry.get("summary", "")[:200].split())
+    save_post_time()
     save_history(f"{entry.link} | {entry.title} | {summary}")
     print("Posted successfully.")
 
