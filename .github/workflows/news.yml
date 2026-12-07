@@ -1,8 +1,8 @@
-name: Football News Every 4 Hours
+name: Football News Bot
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
+          cache: pip
 
       - run: pip install -r requirements.txt
 
