@@ -45,13 +45,15 @@ SKIP_WORDS = [
     "fantasy", "betting", "odds", "competition:", "win a ",
 ]
 
+RETRY_WAITS = [8, 20, 40]
+BUSY_WORDS = ["503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "timed out", "Timeout", "DEADLINE"]
 MAX_CYCLES = 3
 DAILY_BUDGET = 500
-PER_FEED = 6
-HISTORY_LINES = 120
-MIN_POST_GAP = timedelta(minutes=30)
-MIN_POLL_GAP = timedelta(hours=3)
-MAX_AGE = timedelta(hours=24)
+PER_FEED = 8
+HISTORY_LINES = 150
+MIN_POST_GAP = timedelta(minutes=25)
+MIN_POLL_GAP = timedelta(hours=4)
+MAX_AGE = timedelta(hours=5)
 
 HISTORY_FILE = "history.txt"
 STATE_FILE = "state.json"
@@ -122,7 +124,7 @@ def ask_gemini(state, model, prompt):
             retry_options=types.HttpRetryOptions(attempts=1),
         ),
     )
-    for attempt in range(2):
+    for attempt in range(len(RETRY_WAITS) + 1):
         usage["count"] += 1
         try:
             response = client.models.generate_content(
@@ -133,16 +135,19 @@ def ask_gemini(state, model, prompt):
             return json.loads(response.text)
         except Exception as error:
             message = str(error)
-            if "429" not in message and "RESOURCE_EXHAUSTED" not in message:
-                print(f"{model} failed: {message[:150]}")
-                raise TemporaryError(model)
             if "PerDay" in message:
                 usage["blocked"].append(model)
                 raise QuotaError(model)
-            if attempt == 0:
-                print(f"{model} is busy, waiting 40 seconds.")
-                time.sleep(40)
-    raise QuotaError(model)
+            busy = any(w in message for w in BUSY_WORDS)
+            if not busy:
+                print(f"{model} failed: {message[:150]}")
+                raise TemporaryError(model)
+            if attempt < len(RETRY_WAITS):
+                wait = RETRY_WAITS[attempt]
+                print(f"{model} is busy, retrying in {wait} seconds.")
+                time.sleep(wait)
+    print(f"{model} is still busy, giving up for now.")
+    raise TemporaryError(model)
 
 
 def get_articles(history):
@@ -239,7 +244,7 @@ def local_problems(post):
         if not letters:
             problems.append("An empty line.")
             continue
-        ethiopic = [c for c in letters if "\u1200" <= c <= "\u137f"]
+        ethiopic = [c for c in letters if "ሀ" <= c <= "፿"]
         if len(ethiopic) / len(letters) < 0.8:
             problems.append(f"This text is not mainly Amharic: {text}")
     if sum(len(str(s)) for s in post.get("sentences", [])) > 600:
