@@ -47,7 +47,7 @@ SKIP_WORDS = [
 
 RETRY_WAITS = [8, 20, 40]
 BUSY_WORDS = ["503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "timed out", "Timeout", "DEADLINE"]
-MAX_CYCLES = 3
+MAX_CYCLES = 4
 DAILY_BUDGET = 500
 PER_FEED = 8
 HISTORY_LINES = 150
@@ -274,6 +274,10 @@ Amharic draft:
 
 Problems found by code: {found if found else "none"}
 
+Only fix real errors: a wrong or missing fact, a wrong name, or a clear Amharic mistake.
+Do not rephrase text that is already correct and natural. Do not change style or word choice for taste.
+If the draft has no real error, return it unchanged with "ok": true.
+
 Check and fix every point:
 1. Facts: every name, number, score, date and club must match the original. Remove anything that is not in the original.
 2. Names: use these Amharic names exactly:
@@ -297,11 +301,16 @@ Return JSON with these keys:
                 continue
         if result is None:
             raise TemporaryError("review")
+        unchanged = False
         if result.get("headline") and result.get("sentences"):
+            unchanged = (
+                result["headline"] == post["headline"]
+                and result["sentences"] == post["sentences"]
+            )
             post["headline"] = result["headline"]
             post["sentences"] = result["sentences"]
             post["poll"] = result.get("poll")
-        if result.get("ok") is True and not local_problems(post):
+        if (result.get("ok") is True or unchanged) and not local_problems(post):
             print(f"Approved in cycle {cycle}.")
             return post
         print(f"Cycle {cycle} problems: {result.get('problems')}")
