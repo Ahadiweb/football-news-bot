@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 import feedparser
 import requests
 from google import genai
+from google.genai import types
 
 MODEL = "gemini-3.5-flash-lite"
 EDITOR_MODEL = "gemini-3.8-flash"
@@ -16,8 +17,6 @@ EMOJIS = ["📰", "🔥", "📌"]
 RSS_FEEDS = [
     {"name": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"},
     {"name": "Sky Sports", "url": "https://www.skysports.com/rss/11095"},
-    {"name": "The Guardian", "url": "https://www.theguardian.com/football/rss"},
-    {"name": "ESPN FC", "url": "https://www.espn.com/espn/rss/soccer/news"},
     {"name": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/soccer/"},
     {"name": "The Independent", "url": "https://www.independent.co.uk/sport/football/rss"},
     {"name": "The Telegraph", "url": "https://www.telegraph.co.uk/football/rss.xml"},
@@ -40,6 +39,12 @@ contract = ውል
 referee = ዳኛ
 """
 
+SKIP_WORDS = [
+    "quiz", "tickets", "ticket prices", "how to watch", "what time", "tv channel",
+    "live blog", "as it happened", "live updates", "podcast", "newsletter",
+    "fantasy", "betting", "odds", "competition:", "win a ",
+]
+
 MAX_CYCLES = 3
 DAILY_BUDGET = 500
 PER_FEED = 6
@@ -56,6 +61,10 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 
 class QuotaError(Exception):
+    pass
+
+
+class TemporaryError(Exception):
     pass
 
 
@@ -106,7 +115,13 @@ def ask_gemini(state, model, prompt):
     state["usage"] = usage
     if model in usage["blocked"] or usage["count"] >= DAILY_BUDGET:
         raise QuotaError(model)
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = genai.Client(
+        api_key=os.environ["GEMINI_API_KEY"],
+        http_options=types.HttpOptions(
+            timeout=60000,
+            retry_options=types.HttpRetryOptions(attempts=1),
+        ),
+    )
     for attempt in range(2):
         usage["count"] += 1
         try:
@@ -119,7 +134,8 @@ def ask_gemini(state, model, prompt):
         except Exception as error:
             message = str(error)
             if "429" not in message and "RESOURCE_EXHAUSTED" not in message:
-                raise
+                print(f"{model} failed: {message[:150]}")
+                raise TemporaryError(model)
             if "PerDay" in message:
                 usage["blocked"].append(model)
                 raise QuotaError(model)
@@ -140,7 +156,11 @@ def get_articles(history):
         except requests.RequestException as error:
             print(f"{feed['name']} failed: {error}")
             continue
-        entries = feedparser.parse(response.content).entries
+        entries = sorted(
+            feedparser.parse(response.content).entries,
+            key=lambda e: e.get("published_parsed") or (0,),
+            reverse=True,
+        )
         found = 0
         for entry in entries[:15]:
             if found >= PER_FEED:
@@ -152,6 +172,9 @@ def get_articles(history):
                 if now - published > MAX_AGE:
                     continue
             if entry.link in posted:
+                continue
+            title = entry.title.lower()
+            if any(word in title for word in SKIP_WORDS):
                 continue
             articles.append({"source": feed["name"], "entry": entry})
             found += 1
@@ -177,8 +200,9 @@ Already posted or rejected (do not repeat these stories):
 Pick the single most important story that has not been posted.
 A story is already posted if it covers the same event, quote or announcement,
 even when it comes from a different source or has a different title.
-Skip minor stories such as ticket news, quizzes, opinion columns, live blogs and routine press conferences.
-If there is no important new story, return {{"index": -1}}.
+Prefer stories with real news: results, injuries, team news, transfers, manager quotes, big match previews and league updates.
+Routine press conferences and opinion pieces are fine only if they contain real news.
+If there is no new story with real news, return {{"index": -1}}.
 Write it in natural, correct Amharic. Use only facts from the list, never invent anything.
 Use these Amharic names exactly:
 {GLOSSARY}
@@ -203,9 +227,9 @@ Return JSON with these keys:
     for model in (MODEL, EDITOR_MODEL):
         try:
             return ask_gemini(state, model, prompt)
-        except QuotaError:
+        except (QuotaError, TemporaryError):
             continue
-    raise QuotaError("write")
+    raise TemporaryError("write")
 
 
 def local_problems(post):
@@ -264,15 +288,10 @@ Return JSON with these keys:
             try:
                 result = ask_gemini(state, model, prompt)
                 break
-            except QuotaError:
+            except (QuotaError, TemporaryError):
                 continue
-            except Exception as error:
-                print(f"Review with {model} failed: {error}")
-                break
         if result is None:
-            if all(m in state["usage"]["blocked"] for m in (EDITOR_MODEL, MODEL)):
-                raise QuotaError("review")
-            continue
+            raise TemporaryError("review")
         if result.get("headline") and result.get("sentences"):
             post["headline"] = result["headline"]
             post["sentences"] = result["sentences"]
@@ -308,7 +327,7 @@ def send_telegram(method, payload):
 
 
 def run(state):
-    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    scheduled = os.environ.get("FORCE") != "true"
 
     since_post = time_since(state, "last_post")
     if scheduled and since_post is not None and since_post < MIN_POST_GAP:
@@ -330,8 +349,8 @@ def run(state):
         article = articles[index]
         entry = article["entry"]
         post = review(state, post, entry)
-    except QuotaError as error:
-        print(f"Gemini limit reached ({error}), stopping until it resets.")
+    except (QuotaError, TemporaryError) as error:
+        print(f"Gemini is not available now ({error}), will try again next run.")
         return
 
     summary = " ".join(entry.get("summary", "")[:100].split())
