@@ -98,6 +98,7 @@ HISTORY_FILE = "history.txt"
 STATE_FILE = "state.json"
 LEGACY_FILE = "last_post.txt"
 SIGNATURE = "AHADI Agent | የእግር ኳስ ወኪል"
+ATTRIBUTION = "Football data provided by the Football-Data.org API"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 
@@ -526,7 +527,7 @@ def run_results(state):
     text = (
         f"<b>🏁 {html.escape(amharic)} | ውጤቶች</b>\n\n"
         + "\n".join(lines)
-        + f"\n\n{tag} #ውጤቶች\n\n✍️ {SIGNATURE}"
+        + f"\n\n{tag} #ውጤቶች\n\n📡 {ATTRIBUTION}\n✍️ {SIGNATURE}"
     )
     publish(state, text)
     state["results_posted"] = (list(posted) + [m["id"] for m in matches])[-400:]
@@ -628,7 +629,7 @@ Return JSON with these keys:
             f"<b>📊 {html.escape(post['headline'])}</b>\n\n"
             f"{html.escape(body)}\n\n"
             f"{html.escape(hashtag_text(post))} #Stats\n\n"
-            f"📡 Data: football-data.org\n✍️ {SIGNATURE}"
+            f"📡 {ATTRIBUTION}\n✍️ {SIGNATURE}"
         )
         publish(state, text)
         done.extend(chosen)
