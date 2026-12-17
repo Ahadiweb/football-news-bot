@@ -1,6 +1,3 @@
-https://www.bbc.co.uk/sport/football/videos/cq808mmg0k5no?at_medium=RSS&at_campaign=rss | Jackson hits hat-trick as Aston Villa demolish Coventry | DUPLICATE
-https://www.bbc.co.uk/sport/football/articles/cm75207vw9e5o?at_medium=RSS&at_campaign=rss | Premiership progress the priority after cup glory eludes Hibs | DUPLICATE
-https://www.espn.com/soccer/story/_/id/50772220/man-united-crystal-palace-premier-league | Man United relegation fears grow with loss to last-place Crystal Palace | DUPLICATE
 https://www.espn.com/soccer/report/_/gameId/401884707 | Bayern Munich lose again to sink to third in Bundesliga | Bayern Munich's struggles continued with a 3-1 defeat at Hoffenheim on Sunday to lose more ground in the Bundesliga title race.
 https://www.espn.com/soccer/report/_/gameId/401875028 | Pulisic, McTominay trade goals in AC Milan draw with Napoli | AC Milan's five-match winning run in Serie A came to an end as a 1-1 draw against Napoli saw them miss the chance to move second in the table on Sunday.
 https://www.bbc.co.uk/sport/football/videos/cqj9mx3vlld9o?at_medium=RSS&at_campaign=rss | Bayern finally beaten in Bundesliga after shock loss at Hoffenheim | DUPLICATE
@@ -198,3 +195,6 @@ https://www.espn.com/soccer/story/_/id/50803589/mls-cup-final-carles-gil-new-eng
 https://www.independent.co.uk/sport/football/scott-mctominay-red-card-napoli-fiorentina-b3104210.html | Scott McTominay sent off and left bloodied in heated Coppa Italia clash | <p>The Scotland international was sent off for the first time, with Fiorentina defender Viery Fernandes also dismissed </p>
 https://www.espn.com/soccer/story/_/id/50800034/fifa-shuts-plan-64-team-2030-world-cup | FIFA says no to 64-team World Cup in 2030, entry quotas set at 48 | DUPLICATE
 https://www.skysports.com/football/oud-heverlee-leuven-ladies-vs-chelsea-women/report/578281 | Chelsea emphatically secure WCL quarters spot with big win in Belgium | Chelsea sealed an automatic spot in the Women's Champions League quarter-finals with an emphatic 4-0 win at OH Leuven to finish third in the league phase standi
+https://www.independent.co.uk/sport/football/crystal-palace-sunderland-carabao-cup-semi-finals-b3104179.html | Crystal Palace seal Carabao Cup semi-final place with victory over Sunderland | DUPLICATE
+https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo?at_medium=RSS&at_campaign=rss | 'Special' Nyoni impresses as youngsters bring excitement back to Anfield | DUPLICATE
+https://www.skysports.com/football/manchester-city-women-vs-austria-wien-women/report/578280 | Man City drop into WCL play-offs despite Austria Wien victory | Man City dropped into the Women's Champions League play-offs for a place in the quarter-finals despite a 3-0 win over Austria Wien at the Joie Stadium.
