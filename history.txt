@@ -1,6 +1,3 @@
-https://www.espn.com/soccer/story/_/id/50823158/mls-cup-2026-vancouver-whitecaps-new-england-revolution | Vancouver wins 1st MLS Cup title as New England loses 6th straight final | DUPLICATE
-https://www.skysports.com/football/liverpool-vs-tottenham-hotspur/live/559600 | Liverpool vs Tottenham: Szoboszlai at RB, Fernandes starts LIVE! | 
-https://www.bbc.co.uk/sport/football/articles/c9vg2g8ejk0no?at_medium=RSS&at_campaign=rss | DOC: Endrick Real Madrid exit | covered by a documentary
 https://www.independent.co.uk/sport/football/endrick-real-madrid-transfer-news-jose-mourinho-b3105644.html | DOC: Endrick Real Madrid exit | covered by a documentary
 https://www.skysports.com/watch/video/13625819/manchester-city-2-1-hull-city-premier-league-highlights | Haaland double enough to see Man City edge past Hull | Highlights from the Premier League match between Manchester City and Hull City.
 https://www.bbc.co.uk/sport/football/articles/cwx2e23g8zvxo?at_medium=RSS&at_campaign=rss | Jaissle's improving Newcastle are Premier League's best away team | DUPLICATE
@@ -198,3 +195,6 @@ https://www.independent.co.uk/sport/football/manchester-city-appeal-premier-leag
 https://www.independent.co.uk/sport/football/chelsea-aston-villa-alysson-emery-alonso-premier-league-b3106744.html | Unai Emery’s rampant Aston Villa show meek Chelsea what a real team looks like | DUPLICATE
 https://www.skysports.com/football/news/11095/13626639/man-utd-set-to-revive-interest-in-fulham-defender-antonee-robinson-in-january-transfer-window-paper-talk | Papers: Man Utd set to revive interest in Premier League defender | DUPLICATE
 https://www.telegraph.co.uk/football/2026/12/21/chelsea-vs-aston-villa-live-score-updates-premier-league/ | Ten-man Villa beat Chelsea on night of VAR chaos at Stamford Bridge | DUPLICATE
+https://www.skysports.com/watch/video/13626646/chelsea-0-2-aston-villa-premier-league-highlights | Alysson scores twice as 10-man Villa beat Chelsea in chaotic contest | DUPLICATE
+https://www.bbc.co.uk/sport/football/articles/ck0jjpj3d238o?at_medium=RSS&at_campaign=rss | Alysson outshines Estevao as Villa's £10m Brazilian find impresses again | DUPLICATE
+https://www.cbssports.com/soccer/news/aston-villa-better-end-of-summer-dealings-chelsea-2-0-win-stamford-bridge/ | Aston Villa seem to have gotten better end of summer dealings with Chelsea after 2-0 win at Stamford Bridge | DUPLICATE
