@@ -1,6 +1,3 @@
-https://www.skysports.com/football/birmingham-city-vs-west-ham-united/report/560750 | Mavropanos scores again as West Ham win at Birmingham | DUPLICATE
-https://www.independent.co.uk/sport/football/brentford-newcastle-caoimhin-kelleher-red-card-harvey-barnes-goal-b3105678.html | Brentford dealt double blow after Caoimhin Kelleher red card | DUPLICATE
-https://www.independent.co.uk/sport/football/wsl-chelsea-brighton-london-city-results-b3105720.html | Chelsea extend lead at top of WSL table with win over Brighton | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50823158/mls-cup-2026-vancouver-whitecaps-new-england-revolution | Vancouver wins 1st MLS Cup title as New England loses 6th straight final | DUPLICATE
 https://www.skysports.com/football/liverpool-vs-tottenham-hotspur/live/559600 | Liverpool vs Tottenham: Szoboszlai at RB, Fernandes starts LIVE! | 
 https://www.bbc.co.uk/sport/football/articles/c9vg2g8ejk0no?at_medium=RSS&at_campaign=rss | DOC: Endrick Real Madrid exit | covered by a documentary
@@ -198,3 +195,6 @@ https://www.espn.com/soccer/story/_/id/50844220/roberto-martinez-named-usa-coach
 https://www.bbc.co.uk/sport/football/videos/cmy00njgy3n5o?at_medium=RSS&at_campaign=rss | 'We could have done better' - Alonso on Chelsea defeat to Villa | DUPLICATE
 https://www.skysports.com/football/news/11095/13626456/man-city-premier-league-charges-what-happens-now-appeal-hearing-has-come-to-an-end | Man City charges Q&A: What happens now the appeal hearing is done? | DUPLICATE
 https://www.independent.co.uk/sport/football/manchester-city-appeal-premier-league-financial-rules-b3106732.html | Manchester City’s appeal hearing concludes – here’s when a verdict is expected | DUPLICATE
+https://www.independent.co.uk/sport/football/chelsea-aston-villa-alysson-emery-alonso-premier-league-b3106744.html | Unai Emery’s rampant Aston Villa show meek Chelsea what a real team looks like | DUPLICATE
+https://www.skysports.com/football/news/11095/13626639/man-utd-set-to-revive-interest-in-fulham-defender-antonee-robinson-in-january-transfer-window-paper-talk | Papers: Man Utd set to revive interest in Premier League defender | DUPLICATE
+https://www.telegraph.co.uk/football/2026/12/21/chelsea-vs-aston-villa-live-score-updates-premier-league/ | Ten-man Villa beat Chelsea on night of VAR chaos at Stamford Bridge | DUPLICATE
