@@ -1,6 +1,3 @@
-https://www.independent.co.uk/sport/football/brentford-newcastle-premier-league-goals-kelleher-red-card-b3105701.html | Newcastle run riot against Brentford after Caoimhin Kelleher red card | DUPLICATE
-https://www.telegraph.co.uk/football/2026/12/19/brentford-vs-newcastle-live-score-premier-league-updates/ | Brilliant Barnes puts Newcastle into the top six | DUPLICATE
-https://www.skysports.com/football/aston-villa-women-vs-london-city-lionesses/report/575840 | Earps saves ANOTHER penalty in London City win at Villa | Former England goalkeeper Mary Earps saved her sixth penalty in four days as London City Lionesses secured a 1-0 win at Aston Villa in the WSL.
 https://www.skysports.com/football/birmingham-city-vs-west-ham-united/report/560750 | Mavropanos scores again as West Ham win at Birmingham | DUPLICATE
 https://www.independent.co.uk/sport/football/brentford-newcastle-caoimhin-kelleher-red-card-harvey-barnes-goal-b3105678.html | Brentford dealt double blow after Caoimhin Kelleher red card | DUPLICATE
 https://www.independent.co.uk/sport/football/wsl-chelsea-brighton-london-city-results-b3105720.html | Chelsea extend lead at top of WSL table with win over Brighton | DUPLICATE
@@ -198,3 +195,6 @@ https://www.skysports.com/football/live-blog/11095/13163353/championship-news-tr
 https://www.bbc.co.uk/sport/football/videos/cxj05vve9lr1o?at_medium=RSS&at_campaign=rss | Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run | DUPLICATE
 https://www.independent.co.uk/sport/football/emi-martinez-aston-villa-birmingham-comments-b3106650.html | Emi Martinez booed by Aston Villa fans after Birmingham comments | SKIPPED
 https://www.espn.com/soccer/story/_/id/50844220/roberto-martinez-named-usa-coach-pochettino | 'A perfect fit': Roberto Martínez named USMNT coach after Pochettino exit | DUPLICATE
+https://www.bbc.co.uk/sport/football/videos/cmy00njgy3n5o?at_medium=RSS&at_campaign=rss | 'We could have done better' - Alonso on Chelsea defeat to Villa | DUPLICATE
+https://www.skysports.com/football/news/11095/13626456/man-city-premier-league-charges-what-happens-now-appeal-hearing-has-come-to-an-end | Man City charges Q&A: What happens now the appeal hearing is done? | DUPLICATE
+https://www.independent.co.uk/sport/football/manchester-city-appeal-premier-league-financial-rules-b3106732.html | Manchester City’s appeal hearing concludes – here’s when a verdict is expected | DUPLICATE
