@@ -1,6 +1,3 @@
-https://www.telegraph.co.uk/football/2026/12/21/chelsea-vs-aston-villa-live-score-updates-premier-league/ | Ten-man Villa beat Chelsea on night of VAR chaos at Stamford Bridge | DUPLICATE
-https://www.skysports.com/watch/video/13626646/chelsea-0-2-aston-villa-premier-league-highlights | Alysson scores twice as 10-man Villa beat Chelsea in chaotic contest | DUPLICATE
-https://www.bbc.co.uk/sport/football/articles/ck0jjpj3d238o?at_medium=RSS&at_campaign=rss | Alysson outshines Estevao as Villa's £10m Brazilian find impresses again | DUPLICATE
 https://www.cbssports.com/soccer/news/aston-villa-better-end-of-summer-dealings-chelsea-2-0-win-stamford-bridge/ | Aston Villa seem to have gotten better end of summer dealings with Chelsea after 2-0 win at Stamford Bridge | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50846666/usmnt-roberto-martinez-pochettino-ussf-world-cup | How Roberto Martinez will be different to Mauricio Pochettino for the USMNT | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50820474/laliga-awards-mourinho-yamal-real-madrid-barcelona | LaLiga 2026-27 midseason awards: Mourinho, Yamal stars of season so far | SKIPPED
@@ -198,3 +195,6 @@ https://www.independent.co.uk/sport/football/alejandro-garnacho-aston-villa-unai
 https://www.independent.co.uk/sport/football/hull-city-liverpool-premier-league-goals-result-b3108711.html | Liverpool left frustrated as draw maintains Hull’s unbeaten home record | <p><strong>Hull City 1-1 Liverpool:</strong> Alexis Mac Allister had put the Reds ahead before the interval before John Egan’s equaliser</p>
 https://www.skysports.com/watch/video/13627714/hull-1-1-liverpool-premier-league-highlights | Contentious Hull equaliser sees Liverpool draw | DUPLICATE
 https://www.skysports.com/football/kilmarnock-vs-rangers/report/558451 | Ruthless Rangers move four clear in Scottish Premiership title race | Ruthless Rangers scored four goals at Kilmarnock to extend their Scottish Premiership lead to four points with the next Old Firm game in sight.
+https://www.espn.com/soccer/story/_/id/50884779/alejandro-garnacho-wants-leave-aston-villa | Alejandro Garnacho 'wants to leave' Aston Villa - Unai Emery | DUPLICATE
+https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss | Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal | DUPLICATE
+https://www.bbc.co.uk/sport/football/videos/c6lyygm9drw9o?at_medium=RSS&at_campaign=rss | Hull assistant head coach Holden 'surprised' ref blew whistle in Gomez incident | DUPLICATE
