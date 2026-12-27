@@ -1,6 +1,3 @@
-https://www.cbssports.com/soccer/news/usmnt-roberto-martinez-head-coach-replace-mauricio-pochettino/ | USMNT to hire Roberto Martinez as head coach to replace Mauricio Pochettino | DUPLICATE
-https://www.independent.co.uk/sport/football/richard-taylor-rape-bolton-bromley-suspension-b3107702.html | Bolton suspend Richard Taylor as footballer charged with rape | <p>Taylor, 26, has been placed on ‘precautionary suspension’ after he was charged </p>
-https://www.bbc.co.uk/sport/football/articles/cmvgglgjeln3o?at_medium=RSS&at_campaign=rss | Arsenal must 'minimise risk' to Saka - Arteta | DUPLICATE
 https://www.bbc.co.uk/sport/football/articles/cv5yy3ye4z0wo?at_medium=RSS&at_campaign=rss | Sunderland's Brobbey suffers 'significant' injury setback | Sunderland manager Regis le Bris says forward Brian Brobbey has suffered a "significant" new injury that will delay his return to action.
 https://www.bbc.co.uk/sport/football/articles/cwdrrdlv1z56o?at_medium=RSS&at_campaign=rss | Ronaldo scores 992nd goal as Al-Nassr win Super Cup | Cristiano Ronaldo scores his 992nd goal to close in on 1,000 competitive goals as Al-Nassr beat Al-Ahli 3–1 in the final of the Saudi Super Cup.
 https://www.espn.com/soccer/story/_/id/50865573/man-united-robert-lewandowski-relegation-paul-scholes | Scholes: Man United should sign Lewandowski to avoid relegation | DUPLICATE
@@ -198,3 +195,6 @@ https://www.espn.com/soccer/story/_/id/50892199/xabi-alonso-wesley-fofana-needs-
 https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss | Rashford ends two-year wait for Man Utd goal - but no corner turned yet | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50891838/man-united-premier-league-survival-relegation | Relegation fears remain, but Man United's big win bodes well for survival | DUPLICATE
 https://www.skysports.com/watch/video/13627946/crystal-palace-1-1-arsenal-premier-league-highlights | Disasi punishes wasteful Arsenal as Palace fightback for late draw | Highlights from the Premier League match between Crystal Palace and Arsenal.
+https://www.bbc.co.uk/sport/football/videos/cr3wg3339eeyo?at_medium=RSS&at_campaign=rss | Rashford scores stunner as Man Utd beat Forest | DUPLICATE
+https://www.cbssports.com/soccer/news/are-manchester-united-back-red-devils-out-of-relegation-zone-nottingham-forest-win/ | Are Manchester United back? Red Devils climb out of relegation zone with Nottingham Forest win | DUPLICATE
+https://www.bbc.co.uk/sport/football/videos/cm5y1777qqrpo?at_medium=RSS&at_campaign=rss | Joao Pedro scores hat-trick as Chelsea win at Coventry | DUPLICATE
