@@ -1,6 +1,3 @@
-https://www.bbc.co.uk/news/articles/cq4gg04z20xyo?at_medium=RSS&at_campaign=rss | DOC: Cole Palmer's mansion burgled during Chelsea match | covered by a documentary
-https://www.independent.co.uk/sport/football/cole-palmer-burgled-chelsea-aston-villa-b3107628.html | DOC: Cole Palmer's mansion burgled during Chelsea match | covered by a documentary
-https://www.independent.co.uk/sport/football/cole-palmer-burglary-chelsea-xabi-alonso-b3107663.html | DOC: Cole Palmer's mansion burgled during Chelsea match | covered by a documentary
 https://www.cbssports.com/soccer/news/usmnt-go-for-flash-over-substance-with-roberto-martinez-hire/ | USMNT go for flash over substance with Roberto Martinez hire | Martinez is expected to take the job after Mauricio Pochettino's departure in November for Manchester United
 https://www.cbssports.com/soccer/news/usmnt-roberto-martinez-head-coach-replace-mauricio-pochettino/ | USMNT to hire Roberto Martinez as head coach to replace Mauricio Pochettino | DUPLICATE
 https://www.independent.co.uk/sport/football/richard-taylor-rape-bolton-bromley-suspension-b3107702.html | Bolton suspend Richard Taylor as footballer charged with rape | <p>Taylor, 26, has been placed on ‘precautionary suspension’ after he was charged </p>
@@ -198,3 +195,6 @@ https://www.independent.co.uk/sport/football/mauricio-pochettino-marcus-rashford
 https://www.espn.com/soccer/story/_/id/50892415/man-united-marcus-rashford-goal-nottingham-forest | Rashford's first Man United goal in over 2 years helps team out of drop zone | DUPLICATE
 https://www.espn.com/soccer/report/_/gameId/401878736 | João Pedro nets sublime hat-trick on return to sink Coventry | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50893431/pochettino-rashford-man-united-bayern-munich | Poch: 'Not on the table' for Rashford to leave amid Bayern interest | DUPLICATE
+https://www.espn.com/soccer/story/_/id/50892199/xabi-alonso-wesley-fofana-needs-apologise | Xabi Alonso: Wesley Fofana 'needs to apologise' for Coventry error | DUPLICATE
+https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss | Rashford ends two-year wait for Man Utd goal - but no corner turned yet | DUPLICATE
+https://www.espn.com/soccer/story/_/id/50891838/man-united-premier-league-survival-relegation | Relegation fears remain, but Man United's big win bodes well for survival | DUPLICATE
