@@ -1,6 +1,3 @@
-https://www.bbc.co.uk/iplayer/episode/m0036dmz?at_medium=RSS&at_campaign=rss | Watch extended highlights of Sunday's Edinburgh derby | DUPLICATE
-https://www.skysports.com/football/news/11095/13627931/marcus-rashford-transfer-news-mauricio-pochettino-says-man-utd-exit-not-on-the-table-amid-bayern-munich-interest | Pochettino says Rashford Man Utd exit 'not on the table' | DUPLICATE
-https://www.bbc.co.uk/sport/football/articles/cwx225xx1xljo?at_medium=RSS&at_campaign=rss | 'I hate myself today' - Glasner 'upset' at Man Utd goals | DUPLICATE
 https://www.independent.co.uk/sport/football/mauricio-pochettino-marcus-rashford-manchester-united-future-transfer-latest-b3108897.html | Mauricio Pochettino gives verdict on Marcus Rashford’s Man United future | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50892415/man-united-marcus-rashford-goal-nottingham-forest | Rashford's first Man United goal in over 2 years helps team out of drop zone | DUPLICATE
 https://www.espn.com/soccer/report/_/gameId/401878736 | João Pedro nets sublime hat-trick on return to sink Coventry | DUPLICATE
@@ -198,3 +195,6 @@ https://www.bbc.co.uk/sounds/play/p0pwp7q4?at_medium=RSS&at_campaign=rss | Is Ra
 https://www.cbssports.com/soccer/news/gianluigi-donnarumma-open-to-leaving-manchester-city-inter-expected-to-explore-deal/ | Gianluigi Donnarumma open to leaving Manchester City with Inter expected to explore deal in 2027 | The embattled Man City goalkeeper, who was benched on Tuesday, could return to Italy
 https://www.independent.co.uk/sport/football/bukayo-saka-arsenal-team-news-fulham-b3110300.html | Bukayo Saka missing again as Mikel Arteta makes changes to Arsenal XI against Fulham | DUPLICATE
 https://www.independent.co.uk/sport/football/man-utd-sunderland-live-stream-score-premier-league-b3109663.html | Man United vs Sunderland LIVE: Hosts make one change ahead of Premier League relegation six-pointer | <p>Mauricio Pochettino is hoping to steer United to back-to-back wins for the first time this season</p>
+https://www.espn.com/soccer/story/_/id/50919207/dougie-freedman-saudi-arabia-manchester-united-director-football | Man United director of football target exits Saudi club amid links to role | DUPLICATE
+https://www.independent.co.uk/sport/football/mason-mount-injury-man-utd-b3110327.html | Mason Mount out for a ‘few weeks’ as Mauricio Pochettino confirms latest Man United injury blow | DUPLICATE
+https://www.espn.com/soccer/story/_/id/50921208/inter-miami-signs-argentine-elias-baez-atlanta-united | Inter Miami signs Argentine defender Elías Baez from Atlanta United | Inter Miami has signed Argentine defender Elías Baez from Atlanta United through the end of the 2028 MLS season.
