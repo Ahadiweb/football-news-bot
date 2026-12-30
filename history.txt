@@ -1,4 +1,3 @@
-https://www.espn.com/soccer/report/_/gameId/401878732 | Man City overcome Newcastle despite latest Donnarumma error | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50884162/man-united-january-transfer-window-pochettino-signings | Pochettino: Any January Man United arrivals must be ready to make immediate impact | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50886374/liverpool-andoni-iraola-hull-city | Liverpool boss Iraola blasts referee 'mistake' leading to Hull equaliser | DUPLICATE
 https://www.espn.com/soccer/story/_/id/50886962/arsenal-mikel-arteta-crystal-palace | Arsenal's Arteta wary of 'very dangerous' Crystal Palace clash | Mikel Arteta has sounded the alarm bell ahead of Arsenal's "very dangerous" clash with Crystal Palace as he demanded his Premier League champions keep their foo
@@ -198,3 +197,4 @@ https://www.espn.com/soccer/story/_/id/50911258/seattle-reign-michelle-cooper-tr
 https://www.skysports.com/football/birmingham-city-vs-cardiff-city/report/560774 | Moylan hat-trick sees Cardiff win at Birmingham in seven-goal epic | Jack Moylan scored a stunning hat-trick as 10-man Cardiff upset Birmingham 4-3 at St Andrew's at Knighthead Park in a Sky Bet Championship thriller.
 https://www.skysports.com/watch/video/13628451/hull-city-0-5-leeds-united-premier-league-highlights | Leeds put FIVE past Hull as Stach scores twice in rout | DUPLICATE
 https://www.skysports.com/football/everton-vs-manchester-city/report/559617 | Rulli earns Man City draw with Everton after replacing Donnarumma | DUPLICATE
+https://www.skysports.com/football/burnley-vs-lincoln-city/report/560776 | Burnley finally win their first home game of 2026 at the last time of asking | Max Alleyne ended Burnley's 437-day wait for a home league victory as they overcame the sending off of captain Josh Cullen to beat Lincoln 1-0.
