@@ -1,4 +1,3 @@
-https://www.skysports.com/watch/video/13628451/hull-city-0-5-leeds-united-premier-league-highlights | Leeds put FIVE past Hull as Stach scores twice in rout | DUPLICATE
 https://www.skysports.com/football/everton-vs-manchester-city/report/559617 | Rulli earns Man City draw with Everton after replacing Donnarumma | DUPLICATE
 https://www.skysports.com/football/burnley-vs-lincoln-city/report/560776 | Burnley finally win their first home game of 2026 at the last time of asking | Max Alleyne ended Burnley's 437-day wait for a home league victory as they overcame the sending off of captain Josh Cullen to beat Lincoln 1-0.
 https://www.skysports.com/football/hull-city-vs-leeds-united/report/559619 | Leeds score five at Hull in derby demolition to go fourth | DUPLICATE
@@ -198,3 +197,4 @@ https://www.skysports.com/football/live-blog/11095/12476234/transfer-centre-live
 https://www.skysports.com/football/burnley-vs-sheffield-united/report/560788 | Burnley match 2026 home win total with New Year's Day fightback | DUPLICATE
 https://www.skysports.com/football/west-bromwich-albion-vs-stoke-city/report/560796 | West Brom edge Stoke to climb into second | Callum Styles' 57th-minute tap-in gave West Bromwich Albion a 1-0 win against Stoke at The Hawthorns.
 https://www.independent.co.uk/sport/football/preston-middlesbrough-goals-result-championship-b3111144.html | Preston plummet from highs of six-goal win to lose by six | <p><strong>Middlesbrough 7-1 Preston: </strong>The visitors had gone into the game on the back of a 6-0 win at West Brom in their last match but fell to an equa
+https://www.independent.co.uk/sport/football/burnley-sheffield-united-goals-score-result-championship-b3111173.html | Burnley equal 2026 home win total with New Year’s Day comeback | DUPLICATE
